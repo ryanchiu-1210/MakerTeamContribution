@@ -11,6 +11,17 @@ Role :
 1->Teacher
 2->Developer
 
+Username :
+cannot repeat
+
+Nickname : 
+just nickname like your name in game
+
+Status
+0-> not is task
+1-> there's task in progress
+
 IsGraduate：
 0-> Not
 1-> Graduated
+

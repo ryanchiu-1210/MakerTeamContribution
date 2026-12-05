@@ -1,0 +1,32 @@
+﻿using makerTeam_API.Models;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddSwaggerGen();
+builder.Services.AddDbContext<MakerTeamContext>();
+builder.WebHost.UseUrls("http://192.168.0.67:5200");
+// Add services to the container.
+
+var app = builder.Build();
+app.UseSwaggerUI();
+
+// Configure the HTTP request pipeline.
+
+app.MapPost("login", async (MakerTeamContext db, LoginRequest loginRequest) =>
+{
+    var account = await db.Accounts.FirstOrDefaultAsync(x=>x.Username==loginRequest.username&&x.Password==loginRequest.password);
+    if (account == null)
+    {
+        return Results.BadRequest("帳號或密碼錯誤");
+    }
+    if (account != null && account.IsGraduate == 1)
+    {
+        return Results.BadRequest("恭喜你畢業了，不用再接任務了");
+    }
+    return Results.Ok("登入成功");
+});
+
+
+app.Run();
+
+record LoginRequest(string username,string password);
