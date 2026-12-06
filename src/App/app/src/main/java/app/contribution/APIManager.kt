@@ -15,7 +15,7 @@ class APIManager {
                 conn.requestMethod = method
                 if(body!=null){
                     conn.doOutput = true
-                    conn.setRequestProperty("content-type","application")
+                    conn.setRequestProperty("content-type","application/json")
                     conn.outputStream.use { it.write(body.toByteArray()) }
                 }
                 val code = conn.responseCode

@@ -1,5 +1,6 @@
 ﻿using makerTeam_API.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSwaggerGen();
@@ -35,11 +36,12 @@ app.MapPost("register", async (MakerTeamContext db, RegisterRequest request) =>
     }
     string username = request.username;
     string password = request.password;
-    var dd = await db.Accounts.FirstOrDefaultAsync(x => x.Username == username);
-    if (dd != null)
+    var accounts = await db.Accounts.ToListAsync();
+    foreach(var acc in accounts)
     {
-        return Results.BadRequest("使用者名稱已被使用");
+        if (acc.Username == username) return Results.BadRequest("使用者名稱已被使用");
     }
+  
     Account account = new Account()
     {
         Username = username,
