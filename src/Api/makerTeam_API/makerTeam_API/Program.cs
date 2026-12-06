@@ -36,11 +36,9 @@ app.MapPost("register", async (MakerTeamContext db, RegisterRequest request) =>
     }
     string username = request.username;
     string password = request.password;
-    var accounts = await db.Accounts.ToListAsync();
-    foreach(var acc in accounts)
-    {
-        if (acc.Username == username) return Results.BadRequest("使用者名稱已被使用");
-    }
+    List<String> usernames =await db.Accounts.Select(x=>x.Username).ToListAsync();
+    if (usernames.Contains(username)) return Results.BadRequest("使用者名稱已被使用");
+  
   
     Account account = new Account()
     {
