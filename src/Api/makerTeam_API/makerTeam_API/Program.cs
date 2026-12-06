@@ -28,6 +28,10 @@ app.MapPost("login", async (MakerTeamContext db, LoginRequest loginRequest) =>
 
 app.MapPost("register", async (MakerTeamContext db, RegisterRequest request) =>
 {
+    if (string.IsNullOrEmpty(request.username)||string.IsNullOrEmpty(request.password))
+    {
+        return Results.BadRequest("請輸入完整");
+    }
     string username = request.username;
     string password = request.password;
     Account account = new Account()
@@ -40,6 +44,9 @@ app.MapPost("register", async (MakerTeamContext db, RegisterRequest request) =>
         Point = 0,
         Status = 0
     };
+    db.Accounts.Add(account);
+    db.SaveChanges();
+    return Results.Ok("註冊成功");
 });
 
 app.Run();
