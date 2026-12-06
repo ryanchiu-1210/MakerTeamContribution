@@ -31,7 +31,7 @@ class TeacherUC : ComponentActivity() {
 fun Greeting3() {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    Scaffol(){  }
+
 }
 
 @Preview(showBackground = true)
