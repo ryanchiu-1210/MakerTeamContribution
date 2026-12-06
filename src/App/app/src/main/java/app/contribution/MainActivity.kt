@@ -46,6 +46,7 @@ import app.contribution.ui.theme.ContributionSysTheme
 import kotlinx.coroutines.launch
 import kotlinx.serialization.internal.throwMissingFieldException
 import org.json.JSONObject
+import java.net.URLEncoder
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -63,8 +64,8 @@ class MainActivity : ComponentActivity() {
 fun Greeting() {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    var usernameText by remember{ mutableStateOf("")}
-    var passwordText by remember { mutableStateOf("") }
+    var usernameText by remember{ mutableStateOf("Teacher")}
+    var passwordText by remember { mutableStateOf("teacher") }
     var isShowing by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().background(Color.White), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally){
         Image(painterResource(R.drawable.makerteam),"",Modifier.size(250.dp))
@@ -104,11 +105,22 @@ fun Greeting() {
                     }.toString())
                     if(response.first in 200..299){
                         var jsonObject = JSONObject(response.second)
-                        CurrentUser.AccountNo = jsonObject.optInt("AccountNo")
-                        var dd = APIManager.http("detectRole?inputNo=${CurrentUser.AccountNo}","GET",null)
-                        if(dd.first in 200..299)
-                        Toast.makeText(context,"登入成功",Toast.LENGTH_SHORT).show()
-                        context.startActivity(Intent(context,TestUC::class.java))
+                        var encodeno =URLEncoder.encode(jsonObject.optInt("accountNo").toString(),"UTF-8")
+                        CurrentUser.AccountNo = encodeno.toInt()
+                        var dd = APIManager.http("detectRole?inputNo=${encodeno}","GET",null)
+                        if(dd.first==200){
+                            Toast.makeText(context,"Hello Developer",Toast.LENGTH_SHORT).show()
+                        }
+                        else if(dd.first == 100){
+                            Toast.makeText(context,"登入成功，身分：老師",Toast.LENGTH_SHORT).show()
+                        }
+                        else if(dd.first == 300){
+                            Toast.makeText(context,"登入成功",Toast.LENGTH_SHORT).show()
+                            context.startActivity(Intent(context,TestUC::class.java))
+                        }
+                        else{
+                            Toast.makeText(context,"input error",Toast.LENGTH_SHORT).show()
+                        }
 
                     }else{
                         Toast.makeText(context,response.second?.replace("\"",""),Toast.LENGTH_SHORT).show()
