@@ -46,6 +46,7 @@ app.MapPost("register", async (MakerTeamContext db, RegisterRequest request) =>
     {
         Username = username,
         Password = password,
+        Nickname=null,
         Role = 0,
         CreateDateTime = DateTimeOffset.Now,
         IsGraduate = 0,
