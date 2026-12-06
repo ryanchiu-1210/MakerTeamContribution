@@ -9,6 +9,7 @@ builder.WebHost.UseUrls("http://192.168.0.67:5102");
 
 var app = builder.Build();
 app.UseSwaggerUI();
+app.UseSwagger();
 
 // Configure the HTTP request pipeline.
 
