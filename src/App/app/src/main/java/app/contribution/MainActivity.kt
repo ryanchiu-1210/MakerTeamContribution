@@ -1,18 +1,24 @@
 package app.contribution
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
@@ -60,24 +66,24 @@ fun Greeting() {
     var isShowing by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().background(Color.White), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally){
         Image(painterResource(R.drawable.makerteam),"",Modifier.size(250.dp))
-        Spacer(Modifier.padding(10.dp))
+        Spacer(Modifier.padding(5.dp))
         Column(Modifier.fillMaxWidth(0.8f)) {
             Text("帳號", fontSize = 20.sp,color = Color.Black )
-            OutlinedTextField(usernameText,{usernameText =it},Modifier.fillMaxWidth(), singleLine = true, textStyle = TextStyle(fontSize = 15.sp, color = Color.Black))
+            OutlinedTextField(usernameText,{usernameText =it},Modifier.fillMaxWidth().height(49.dp), singleLine = true, textStyle = TextStyle(fontSize = 15.sp, color = Color.Black))
         }
-        Spacer(Modifier.padding(10.dp))
+        Spacer(Modifier.padding(5.dp))
         Column (Modifier.fillMaxWidth(0.8f)){
             Text("密碼", fontSize = 20.sp,color = Color.Black)
             if(isShowing){
                 OutlinedTextField(passwordText,{passwordText =it},
-                    Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth().height(49.dp),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     textStyle = TextStyle(fontSize = 15.sp, color = Color.Black),
                 )
             }else{
                 OutlinedTextField(passwordText,{passwordText =it},
-                    Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth().height(49.dp),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     visualTransformation = PasswordVisualTransformation(),
@@ -87,9 +93,15 @@ fun Greeting() {
             }
         }
         Spacer(Modifier.padding(10.dp))
-        Button({}) { Text("登入", fontSize = 13.sp) }
-        Spacer(Modifier.padding(10.dp))
-        Button({}) { Text("註冊", fontSize = 13.sp)}
+        Row(Modifier.fillMaxWidth(0.6f)){
+            Button({},Modifier.fillMaxWidth() ,shape = RoundedCornerShape(15.dp)) { Text("登入", fontSize = 15.sp) }
+        }
+        Spacer(Modifier.padding(2.dp))
+        Row(Modifier.fillMaxWidth(0.6f)) {
+            Button({
+                context.startActivity(Intent(context,RegisterUC::class.java))
+            },Modifier.fillMaxWidth(), shape = RoundedCornerShape(15.dp)) { Text("註冊", fontSize = 15.sp) }
+        }
     }
 }
 

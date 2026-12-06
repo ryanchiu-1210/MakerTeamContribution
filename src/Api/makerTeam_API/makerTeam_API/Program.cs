@@ -26,7 +26,23 @@ app.MapPost("login", async (MakerTeamContext db, LoginRequest loginRequest) =>
     return Results.Ok("登入成功");
 });
 
+app.MapPost("register", async (MakerTeamContext db, RegisterRequest request) =>
+{
+    string username = request.username;
+    string password = request.password;
+    Account account = new Account()
+    {
+        Username = username,
+        Password = password,
+        Role = 0,
+        CreateDateTime = DateTimeOffset.Now,
+        IsGraduate = 0,
+        Point = 0,
+        Status = 0
+    };
+});
 
 app.Run();
 
 record LoginRequest(string username,string password);
+record RegisterRequest(string username,string password);
