@@ -34,6 +34,11 @@ app.MapPost("register", async (MakerTeamContext db, RegisterRequest request) =>
     }
     string username = request.username;
     string password = request.password;
+    var dd = await db.Accounts.FirstOrDefaultAsync(x => x.Username == username);
+    if (dd != null)
+    {
+        return Results.BadRequest("使用者名稱已被使用");
+    }
     Account account = new Account()
     {
         Username = username,

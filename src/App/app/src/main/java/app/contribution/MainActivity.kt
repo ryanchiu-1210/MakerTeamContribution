@@ -43,7 +43,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.contribution.ui.theme.ContributionSysTheme
+import kotlinx.coroutines.launch
 import kotlinx.serialization.internal.throwMissingFieldException
+import org.json.JSONObject
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -94,7 +96,20 @@ fun Greeting() {
         }
         Spacer(Modifier.padding(10.dp))
         Row(Modifier.fillMaxWidth(0.6f)){
-            Button({},Modifier.fillMaxWidth() ,shape = RoundedCornerShape(15.dp)) { Text("登入", fontSize = 15.sp) }
+            Button({
+                scope.launch {
+                    val response = APIManager.http("login","POST",JSONObject().apply {
+                        put("username",usernameText)
+                        put("password",passwordText)
+                    }.toString())
+                    if(response.first in 200..299){
+                        Toast.makeText(context,"登入成功",Toast.LENGTH_SHORT).show()
+                        context.startActivity(Intent(context,TestUC::class.java))
+                    }else{
+                        Toast.makeText(context,response.second?.replace("\"",""),Toast.LENGTH_SHORT).show()
+                    }
+                }
+            },Modifier.fillMaxWidth() ,shape = RoundedCornerShape(15.dp)) { Text("登入", fontSize = 15.sp) }
         }
         Spacer(Modifier.padding(2.dp))
         Row(Modifier.fillMaxWidth(0.6f)) {
