@@ -25,7 +25,7 @@ app.MapPost("login", async (MakerTeamContext db, LoginRequest loginRequest) =>
     {
         return Results.BadRequest("恭喜你畢業了，不用再接任務了");
     }
-    return Results.Ok("登入成功");
+    return Results.Ok(account.AccountNo);
 });
 
 app.MapPost("register", async (MakerTeamContext db, RegisterRequest request) =>
