@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<MakerTeamContext>();
-builder.WebHost.UseUrls("http://192.168.0.67:5200");
+builder.WebHost.UseUrls("http://192.168.0.67:5102");
 // Add services to the container.
 
 var app = builder.Build();
