@@ -25,7 +25,7 @@ app.MapPost("login", async (MakerTeamContext db, LoginRequest loginRequest) =>
     {
         return Results.BadRequest("恭喜你畢業了，不用再接任務了");
     }
-    return Results.Ok(new {accountNo = account.AccountNo});
+    return Results.Ok(new {accountNo = account.AccountNo,role = account.Role});
 });
 
 app.MapPost("register", async (MakerTeamContext db, RegisterRequest request) =>
@@ -56,14 +56,7 @@ app.MapPost("register", async (MakerTeamContext db, RegisterRequest request) =>
     return Results.Ok("註冊成功");
 });
 
-app.MapGet("detectRole", async (MakerTeamContext db, string inputNo) =>
-{
-    int accountNo = int.Parse(inputNo);
-    var account = await db.Accounts.FirstOrDefaultAsync(x => x.AccountNo == accountNo);
-    if (account.Role == 2) return Results.StatusCode(200);
-    if (account.Role == 1) return Results.StatusCode(100);
-    else return Results.StatusCode(300);
-});
+
 
 app.Run();
 

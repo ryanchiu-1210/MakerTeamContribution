@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("makerTeam_API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+baa158f72de16e3f4d493555370e2962493abd37")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2847dcef9ac1f3e1c6d451ebece48e6c99d26f27")]
 [assembly: System.Reflection.AssemblyProductAttribute("makerTeam_API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("makerTeam_API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

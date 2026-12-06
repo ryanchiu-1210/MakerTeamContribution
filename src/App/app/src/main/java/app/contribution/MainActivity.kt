@@ -2,6 +2,7 @@ package app.contribution
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log.i
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -105,23 +106,17 @@ fun Greeting() {
                     }.toString())
                     if(response.first in 200..299){
                         var jsonObject = JSONObject(response.second)
-                        var encodeno =URLEncoder.encode(jsonObject.optInt("accountNo").toString(),"UTF-8")
-                        CurrentUser.AccountNo = encodeno.toInt()
-                        var dd = APIManager.http("detectRole?inputNo=${encodeno}","GET",null)
-                        if(dd.first==200){
-                            Toast.makeText(context,"Hello Developer",Toast.LENGTH_SHORT).show()
-                        }
-                        else if(dd.first == 100){
-                            Toast.makeText(context,"登入成功，身分：老師",Toast.LENGTH_SHORT).show()
-                        }
-                        else if(dd.first == 300){
+                        CurrentUser.AccountNo = jsonObject.optInt("accountNo")
+                        CurrentUser.Role = jsonObject.optInt("role")
+                        if(CurrentUser.Role==0){
                             Toast.makeText(context,"登入成功",Toast.LENGTH_SHORT).show()
-                            context.startActivity(Intent(context,TestUC::class.java))
                         }
-                        else{
-                            Toast.makeText(context,"input error",Toast.LENGTH_SHORT).show()
+                        if(CurrentUser.Role==1){
+                            Toast.makeText(context,"登入成功,身分:老師",Toast.LENGTH_SHORT).show()
                         }
-
+                        if(CurrentUser.Role==2){
+                            Toast.makeText(context,"hehe developer mode",Toast.LENGTH_SHORT).show()
+                        }
                     }else{
                         Toast.makeText(context,response.second?.replace("\"",""),Toast.LENGTH_SHORT).show()
                     }
