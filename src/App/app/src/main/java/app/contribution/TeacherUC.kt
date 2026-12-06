@@ -9,39 +9,35 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import app.contribution.ui.theme.ContributionSysTheme
 
-class TestUC : ComponentActivity() {
+class TeacherUC : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             ContributionSysTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting3(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                Greeting3()
             }
         }
     }
 }
 
 @Composable
-fun Greeting3(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
+fun Greeting3() {
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    Scaffol(){  }
 }
 
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview3() {
     ContributionSysTheme {
-        Greeting3("Android")
+        Greeting3()
     }
 }

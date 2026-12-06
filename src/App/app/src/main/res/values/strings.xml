@@ -2,4 +2,5 @@
     <string name="app_name">contributionSys</string>
     <string name="title_activity_register_uc">RegisterUC</string>
     <string name="title_activity_test_uc">TestUC</string>
+    <string name="title_activity_teacher_uc">TeacherUC</string>
 </resources>
